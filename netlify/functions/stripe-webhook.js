@@ -1,8 +1,21 @@
 import Stripe from 'stripe';
+import crypto from 'node:crypto';
 
 // Stripe metadata.product values set at payment intent creation
 const PRODUCT_AI = 'AI Content to Cash System';
 const PRODUCT_LUXE = 'The Luxe Editorial Vault - Founding Access';
+
+const LUXE_PROVISION_URL =
+  'https://luxe-editorial-vault.lovable.app/api/public/provision-luxe-access';
+
+function createLuxeSignature(timestamp, rawBody, secret) {
+  const digest = crypto
+    .createHmac('sha256', secret)
+    .update(`v1:${timestamp}:${rawBody}`)
+    .digest('hex');
+
+  return `v1=${digest}`;
+}
 
 export const handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -13,6 +26,7 @@ export const handler = async (event) => {
   const sig = event.headers['stripe-signature'];
 
   let stripeEvent;
+
   try {
     stripeEvent = stripe.webhooks.constructEvent(
       event.body,
@@ -20,110 +34,263 @@ export const handler = async (event) => {
       process.env.STRIPE_WEBHOOK_SECRET
     );
   } catch (err) {
-    console.error('[stripe-webhook] Signature verification failed:', err.message);
-    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid signature' }) };
+    console.error(
+      '[stripe-webhook] Signature verification failed:',
+      err.message
+    );
+
+    return {
+      statusCode: 400,
+      body: JSON.stringify({ error: 'Invalid signature' }),
+    };
   }
 
   if (stripeEvent.type !== 'payment_intent.succeeded') {
-    return { statusCode: 200, body: JSON.stringify({ received: true }) };
+    return {
+      statusCode: 200,
+      body: JSON.stringify({ received: true }),
+    };
   }
 
   const paymentIntent = stripeEvent.data.object;
-  const email = paymentIntent.receipt_email || paymentIntent.metadata?.email;
+  const email =
+    paymentIntent.receipt_email || paymentIntent.metadata?.email;
 
   if (!email) {
-    console.log('[stripe-webhook] No email on payment_intent:', paymentIntent.id);
-    return { statusCode: 200, body: JSON.stringify({ received: true, skipped: 'no email' }) };
+    console.log(
+      '[stripe-webhook] No email on payment_intent:',
+      paymentIntent.id
+    );
+
+    return {
+      statusCode: 200,
+      body: JSON.stringify({
+        received: true,
+        skipped: 'no email',
+      }),
+    };
   }
 
-  const apiKey = process.env.SENDER_API_KEY;
-  if (!apiKey) {
-    console.error('[stripe-webhook] SENDER_API_KEY missing');
-    return { statusCode: 500, body: JSON.stringify({ error: 'Sender not configured' }) };
-  }
-
-  // Route to correct buyer group based on product metadata
+  // Identify which product was purchased.
   const product = paymentIntent.metadata?.product || '';
+
   let groupId;
+
   if (product === PRODUCT_LUXE) {
     groupId = process.env.SENDER_GROUP_LUXE_BUYER;
   } else if (product === PRODUCT_AI) {
     groupId = process.env.SENDER_GROUP_AI_BUYER;
   } else {
-    // Unknown product — default to AI buyer and log warning
-    console.warn('[stripe-webhook] Unknown product metadata:', product, '— defaulting to AI buyer group');
+    // Preserve existing behavior for unknown products.
+    console.warn(
+      '[stripe-webhook] Unknown product metadata:',
+      product,
+      '— defaulting to AI buyer group'
+    );
+
     groupId = process.env.SENDER_GROUP_AI_BUYER;
   }
 
-  if (!groupId) {
-    console.error('[stripe-webhook] Buyer group env var missing for product:', product);
-    return { statusCode: 500, body: JSON.stringify({ error: 'Group not configured' }) };
+  console.log(
+    '[stripe-webhook] pi:',
+    paymentIntent.id,
+    'email:',
+    email,
+    'product:',
+    product,
+    'group:',
+    groupId
+  );
+
+  // ------------------------------------------------------------
+  // LUXE ENTITLEMENT PROVISIONING
+  // ------------------------------------------------------------
+  //
+  // This replaces the old dormant:
+  // pending_vault_access
+  // grant_vault_access_by_email
+  //
+  // The LUXE entitlement must be established BEFORE Sender.
+  // If provisioning fails, return 500 so Stripe can retry.
+  //
+  if (product === PRODUCT_LUXE) {
+    const provisionSecret = process.env.LUXE_PROVISION_SECRET;
+
+    if (!provisionSecret) {
+      console.error(
+        '[stripe-webhook] LUXE_PROVISION_SECRET missing'
+      );
+
+      return {
+        statusCode: 500,
+        body: JSON.stringify({
+          error: 'LUXE provisioning not configured',
+        }),
+      };
+    }
+
+    const timestamp = Math.floor(Date.now() / 1000).toString();
+
+    const provisionPayload = {
+      provider: 'stripe',
+      provider_event_id: stripeEvent.id,
+      provider_payment_id: paymentIntent.id,
+      product_code: 'LUXE',
+      buyer_email: email.toLowerCase().trim(),
+      amount_cents:
+        paymentIntent.amount_received ?? paymentIntent.amount,
+      currency: paymentIntent.currency,
+      purchased_at: new Date(
+        stripeEvent.created * 1000
+      ).toISOString(),
+      event_type: 'purchase.completed',
+    };
+
+    const rawBody = JSON.stringify(provisionPayload);
+
+    const signature = createLuxeSignature(
+      timestamp,
+      rawBody,
+      provisionSecret
+    );
+
+    try {
+      const provisionResponse = await fetch(
+        LUXE_PROVISION_URL,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-luxe-timestamp': timestamp,
+            'x-luxe-signature': signature,
+          },
+          body: rawBody,
+        }
+      );
+
+      const provisionData =
+        await provisionResponse.json().catch(() => ({}));
+
+      console.log(
+        '[stripe-webhook] LUXE provisioning status:',
+        provisionResponse.status
+      );
+
+      if (!provisionResponse.ok) {
+        console.error(
+          '[stripe-webhook] LUXE provisioning failed:',
+          JSON.stringify(provisionData)
+        );
+
+        return {
+          statusCode: 500,
+          body: JSON.stringify({
+            error: 'LUXE provisioning failed',
+          }),
+        };
+      }
+    } catch (err) {
+      console.error(
+        '[stripe-webhook] LUXE provisioning request failed:',
+        err.message
+      );
+
+      return {
+        statusCode: 500,
+        body: JSON.stringify({
+          error: 'LUXE provisioning request failed',
+        }),
+      };
+    }
   }
 
-  console.log('[stripe-webhook] pi:', paymentIntent.id, 'email:', email, 'product:', product, 'group:', groupId);
+  // ------------------------------------------------------------
+  // SENDER
+  // ------------------------------------------------------------
 
-  // Grant Vault access for LUXE purchases (non-fatal — runs before Sender)
-  if (product === PRODUCT_LUXE) {
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (supabaseUrl && supabaseServiceKey) {
-      const normalizedEmail = email.toLowerCase().trim();
-      try {
-        // 1. Add to pending_vault_access (handles users who sign up after purchase)
-        await fetch(`${supabaseUrl}/rest/v1/pending_vault_access`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': supabaseServiceKey,
-            'Authorization': `Bearer ${supabaseServiceKey}`,
-            'Prefer': 'resolution=ignore-duplicates',
-          },
-          body: JSON.stringify({ email: normalizedEmail, source: 'stripe' }),
-        });
-        // 2. Grant member role immediately if user already has a Supabase account
-        await fetch(`${supabaseUrl}/rest/v1/rpc/grant_vault_access_by_email`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': supabaseServiceKey,
-            'Authorization': `Bearer ${supabaseServiceKey}`,
-          },
-          body: JSON.stringify({ p_email: normalizedEmail }),
-        });
-        console.log('[stripe-webhook] Vault access granted for:', normalizedEmail);
-      } catch (err) {
-        console.error('[stripe-webhook] Vault access error (non-fatal):', err.message);
-      }
-    } else {
-      console.warn('[stripe-webhook] SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY missing — vault access not granted');
-    }
+  const apiKey = process.env.SENDER_API_KEY;
+
+  if (!apiKey) {
+    console.error('[stripe-webhook] SENDER_API_KEY missing');
+
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        error: 'Sender not configured',
+      }),
+    };
+  }
+
+  if (!groupId) {
+    console.error(
+      '[stripe-webhook] Buyer group env var missing for product:',
+      product
+    );
+
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        error: 'Group not configured',
+      }),
+    };
   }
 
   try {
-    const res = await fetch('https://api.sender.net/v2/subscribers', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        email,
-        groups: [groupId],
-      }),
-    });
+    const res = await fetch(
+      'https://api.sender.net/v2/subscribers',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          email,
+          groups: [groupId],
+        }),
+      }
+    );
 
     const data = await res.json();
-    console.log('[stripe-webhook] Sender status:', res.status);
+
+    console.log(
+      '[stripe-webhook] Sender status:',
+      res.status
+    );
 
     if (!res.ok) {
-      console.error('[stripe-webhook] Sender error:', JSON.stringify(data));
-      return { statusCode: 500, body: JSON.stringify({ error: 'Sender error', details: data }) };
+      console.error(
+        '[stripe-webhook] Sender error:',
+        JSON.stringify(data)
+      );
+
+      return {
+        statusCode: 500,
+        body: JSON.stringify({
+          error: 'Sender error',
+          details: data,
+        }),
+      };
     }
 
-    return { statusCode: 200, body: JSON.stringify({ received: true }) };
+    return {
+      statusCode: 200,
+      body: JSON.stringify({
+        received: true,
+      }),
+    };
   } catch (err) {
-    console.error('[stripe-webhook] fetch error:', err.message);
-    return { statusCode: 500, body: JSON.stringify({ error: err.message }) };
+    console.error(
+      '[stripe-webhook] fetch error:',
+      err.message
+    );
+
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        error: err.message,
+      }),
+    };
   }
 };
