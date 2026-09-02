@@ -45,6 +45,129 @@ export const handler = async (event) => {
     };
   }
 
+  // ------------------------------------------------------------
+  // LUXE REFUNDS
+  // ------------------------------------------------------------
+  // Stripe sends charge.refunded when a charge has been refunded.
+  // The refund event has its own event ID, so LUXE revocation looks
+  // up the original purchase by provider_payment_id.
+  if (stripeEvent.type === 'charge.refunded') {
+    const charge = stripeEvent.data.object;
+    const paymentIntentId =
+      typeof charge.payment_intent === 'string'
+        ? charge.payment_intent
+        : charge.payment_intent?.id;
+
+    if (!paymentIntentId) {
+      return {
+        statusCode: 200,
+        body: JSON.stringify({ received: true, skipped: 'no payment intent' }),
+      };
+    }
+
+    try {
+      const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+      const product = paymentIntent.metadata?.product || '';
+
+      if (product !== PRODUCT_LUXE) {
+        return {
+          statusCode: 200,
+          body: JSON.stringify({ received: true }),
+        };
+      }
+
+      const email =
+        paymentIntent.receipt_email ||
+        paymentIntent.metadata?.email ||
+        charge.billing_details?.email;
+
+      if (!email) {
+        console.error(
+          '[stripe-webhook] LUXE refund has no buyer email:',
+          paymentIntentId
+        );
+
+        return {
+          statusCode: 500,
+          body: JSON.stringify({ error: 'LUXE refund has no email' }),
+        };
+      }
+
+      const provisionSecret = process.env.LUXE_PROVISION_SECRET;
+      if (!provisionSecret) {
+        console.error('[stripe-webhook] LUXE_PROVISION_SECRET missing');
+        return {
+          statusCode: 500,
+          body: JSON.stringify({ error: 'LUXE provisioning not configured' }),
+        };
+      }
+
+      const timestamp = Math.floor(Date.now() / 1000).toString();
+      const provisionPayload = {
+        provider: 'stripe',
+        provider_event_id: stripeEvent.id,
+        provider_payment_id: paymentIntentId,
+        product_code: 'LUXE',
+        buyer_email: email.toLowerCase().trim(),
+        amount_cents: paymentIntent.amount_received ?? paymentIntent.amount,
+        currency: paymentIntent.currency,
+        purchased_at: new Date(stripeEvent.created * 1000).toISOString(),
+        event_type: 'purchase.refunded',
+      };
+
+      const rawBody = JSON.stringify(provisionPayload);
+      const signature = createLuxeSignature(
+        timestamp,
+        rawBody,
+        provisionSecret
+      );
+
+      const provisionResponse = await fetch(LUXE_PROVISION_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-luxe-timestamp': timestamp,
+          'x-luxe-signature': signature,
+        },
+        body: rawBody,
+      });
+
+      const provisionData = await provisionResponse.json().catch(() => ({}));
+
+      console.log(
+        '[stripe-webhook] LUXE refund provisioning status:',
+        provisionResponse.status
+      );
+
+      if (!provisionResponse.ok) {
+        console.error(
+          '[stripe-webhook] LUXE refund provisioning failed:',
+          JSON.stringify(provisionData)
+        );
+
+        return {
+          statusCode: 500,
+          body: JSON.stringify({ error: 'LUXE refund provisioning failed' }),
+        };
+      }
+
+      return {
+        statusCode: 200,
+        body: JSON.stringify({ received: true, status: provisionData.status }),
+      };
+    } catch (err) {
+      console.error(
+        '[stripe-webhook] LUXE refund request failed:',
+        err.message
+      );
+
+      return {
+        statusCode: 500,
+        body: JSON.stringify({ error: 'LUXE refund request failed' }),
+      };
+    }
+  }
+
   if (stripeEvent.type !== 'payment_intent.succeeded') {
     return {
       statusCode: 200,
