@@ -250,7 +250,7 @@ const faqs = [
   },
   {
     q: 'What is the Director Bot™?',
-    a: '♛ The Luxe Branding System™ Director Bot™ is a strategic AI companion for luxury positioning, brand strategy, messaging, visual direction, campaigns and content — available to Premium Members.',
+    a: '♛ The Luxe Branding System™ Director Bot™ is your strategic AI companion for luxury positioning, brand strategy, messaging, visual direction, campaigns and content — included with your Luxe Editorial Vault membership.',
   },
   {
     q: 'Who is this for?',
@@ -608,45 +608,54 @@ export default function LuxePage() {
                 <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A8177', marginBottom: '12px' }}>
                   {v.vol}
                 </p>
-                <p style={{ fontFamily: "'Bodoni Moda', Georgia, serif", fontStyle: 'italic', fontSize: '24px', color: '#0D0D0D', marginBottom: '8px', lineHeight: 1.3 }}>
+                <p style={{ fontFamily: "'Bodoni Moda', Georgia, serif", fontStyle: 'italic', fontSize: '20px', color: '#0D0D0D', marginBottom: '8px', lineHeight: 1.4 }}>
                   {v.title}
                 </p>
-                <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '14px', color: '#8A8177' }}>
+                <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '13px', color: '#8A8177' }}>
                   {v.count}
                 </p>
                 {v.badge && (
-                  <p style={{
-                    marginTop: '16px', display: 'inline-block',
-                    border: '1px solid #B89A61', color: '#B89A61',
-                    fontFamily: "'Jost', sans-serif", fontWeight: 300,
-                    fontSize: '10px', letterSpacing: '0.15em', textTransform: 'uppercase',
-                    padding: '4px 10px',
-                  }}>
+                  <p style={{ marginTop: '18px', display: 'inline-block', border: '1px solid #8A8177', color: '#8A8177', fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', padding: '5px 8px' }}>
                     {v.badge}
                   </p>
                 )}
               </div>
             ))}
           </div>
+          <div style={{ background: '#171615', border: '1px solid #2A211C', padding: '32px', marginTop: '40px', textAlign: 'center' }}>
+            <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '16px', color: '#8A8177', marginBottom: '8px' }}>
+              Editorial Campaign Concepts™
+            </p>
+            <p style={{
+              display: 'inline-block', border: '1px solid #2A211C', color: '#8A8177',
+              fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '10px',
+              letterSpacing: '0.15em', textTransform: 'uppercase', padding: '4px 12px', marginBottom: '12px',
+            }}>
+              Coming Soon
+            </p>
+            <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '14px', color: '#8A8177', lineHeight: 1.7 }}>
+              A new collection currently in development.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* ── SECTION 5 — BONUS COLLECTIONS ── */}
+      {/* ── SECTION 5 — EDITORIAL COLLECTIONS ── */}
       <section style={{ background: '#0D0D0D', padding: '100px 6%' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-          {label('Bonus Collections')}
+          {label('Editorial Collections')}
           <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#F7F2EA', marginBottom: '48px' }}>
-            Beyond the Volumes.
+            A Library Designed Like an Editorial House.
           </h2>
           <div className="luxe-five-col">
             {[
+              { name: 'Editorial Scenes™', count: '41 scenes' },
+              { name: 'Founder Symbols™', count: '10 scenes' },
               { name: 'Premium Quote Aesthetics™', count: '24 prompts' },
               { name: 'Viral Quote Images™', count: '10 prompts' },
               { name: 'Premium Aesthetic Scenes™', count: '15 prompts' },
-              { name: 'Luxury Object Quotes™', count: '10 prompts' },
-              { name: 'Founder Symbols™', count: '10 scenes' },
             ].map((c) => (
-              <div key={c.name} style={{ borderTop: '1px solid #2A211C', padding: '32px 24px 32px 0' }}>
+              <div key={c.name} style={{ background: '#171615', border: '1px solid #2A211C', padding: '32px 24px' }}>
                 <p style={{ fontFamily: "'Bodoni Moda', Georgia, serif", fontStyle: 'italic', fontSize: '17px', color: '#EFE7DC', marginBottom: '8px', lineHeight: 1.4 }}>
                   {c.name}
                 </p>
@@ -790,27 +799,8 @@ export default function LuxePage() {
               ))}
             </div>
           </div>
-          <div style={{ marginBottom: '32px' }}>
-            <p style={{
-              display: 'inline-block', background: '#0D0D0D', padding: '16px 32px',
-              fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '12px',
-              letterSpacing: '0.2em', textTransform: 'uppercase', color: '#D8C5A5',
-            }}>
-              Reserved for Premium Members
-            </p>
-            <p style={{
-              fontFamily: "'Jost', sans-serif",
-              fontWeight: 300,
-              fontSize: '13px',
-              color: '#8A8177',
-              marginTop: '12px',
-              textAlign: 'left',
-            }}>
-              The Director Bot is a separate product — available independently at $27. Not included in the $97 Vault founding access.
-            </p>
-          </div>
           <a
-            href="https://shop.beacons.ai/bossera.digital/e5817cd5-793a-4d7f-9154-73d4de8c1731"
+            href="https://shop.beacons.ai/bossera.digital/9d39a1a8-a094-4381-b622-011dac59a0f5"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -828,7 +818,7 @@ export default function LuxePage() {
               marginTop: '24px',
             }}
           >
-            GET THE DIRECTOR BOT™ — $27
+            GET THE AIMUSE ALCHEMY →
           </a>
         </div>
       </section>
@@ -877,7 +867,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 11 — WHO IT IS FOR ── */}
+      {/* ── SECTION 11 — WHO IT IS FOR ── */
       <section style={{ background: '#171615', padding: '100px 6%' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
           {label('Who It Is For')}
@@ -934,7 +924,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 13 — LIFESTYLE IMAGE ── */}
+      {/* ── SECTION 13 — LIFESTYLE IMAGE ── */
       <section style={{ background: '#EFE7DC', padding: '100px 6%' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div className="luxe-lifestyle">
@@ -947,6 +937,7 @@ export default function LuxePage() {
               />
             </div>
             {/* Copy */}
+            <div style={{ paddingLeft: '0' }}>
             <div style={{ paddingLeft: '0' }}>
               {label('The Woman Who Uses This')}
               <h2 style={{ fontFamily: "'Bodoni Moda', Georgia, serif", fontSize: '32px', color: '#0D0D0D', marginBottom: '24px', lineHeight: 1.3 }}>
@@ -987,7 +978,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 15 — PAYMENT ── */}
+      {/* ── SECTION 15 — PAYMENT ── */
       <section id="payment" style={{ background: '#0D0D0D', padding: '100px 6%' }}>
         <div style={{ maxWidth: '560px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
@@ -1028,7 +1019,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 16 — FAQ ── */}
+      {/* ── SECTION 16 — FAQ ── */
       <section style={{ background: '#F7F2EA', padding: '100px 6%' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#0D0D0D', marginBottom: '48px' }}>
@@ -1038,7 +1029,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 17 — FINAL CTA ── */}
+      {/* ── SECTION 17 — FINAL CTA ── */
       <section style={{ background: '#0D0D0D', padding: '120px 6%' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto', textAlign: 'center' }}>
           <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#F7F2EA', marginBottom: '16px', lineHeight: 1.2 }}>
