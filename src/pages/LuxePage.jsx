@@ -253,6 +253,10 @@ const faqs = [
     a: '♛ The Luxe Branding System™ Director Bot™ is your strategic AI companion for luxury positioning, brand strategy, messaging, visual direction, campaigns and content — included with your Luxe Editorial Vault membership.',
   },
   {
+    q: 'Is there a guarantee?',
+    a: 'Yes. Founding Access includes a voluntary 7-day money-back guarantee. If the Vault is not right for you, contact us within 7 days of purchase and we will take care of your refund. This guarantee is in addition to any mandatory consumer rights that may apply to your purchase.',
+  },
+  {
     q: 'Who is this for?',
     a: 'Founders, creatives and consultants building personal or business brands who want their brand to feel more intentional, premium and distinctive.',
   },
@@ -1004,6 +1008,20 @@ export default function LuxePage() {
             </div>
           </div>
           <InlinePaymentForm />
+          <div style={{
+            marginTop: '32px', padding: '28px 24px',
+            border: '1px solid rgba(184,154,97,0.35)', textAlign: 'center',
+          }}>
+            <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B89A61', marginBottom: '12px' }}>
+              7-Day Money-Back Guarantee
+            </p>
+            <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '15px', color: '#EFE7DC', lineHeight: 1.7, maxWidth: '480px', margin: '0 auto' }}>
+              Explore the Vault. Experience the system. If it isn't right for you, let us know within 7 days and we'll take care of your refund.
+            </p>
+            <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', color: '#8A8177', lineHeight: 1.6, maxWidth: '520px', margin: '12px auto 0' }}>
+              This guarantee is in addition to any mandatory consumer rights that may apply to your purchase.
+            </p>
+          </div>
           <p style={{
             fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '12px',
             color: '#8A8177', lineHeight: 1.7, marginTop: '1.5rem', textAlign: 'center',
