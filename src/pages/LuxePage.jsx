@@ -871,7 +871,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 11 — WHO IT IS FOR ── */
+      {/* ── SECTION 11 — WHO IT IS FOR ── */}
       <section style={{ background: '#171615', padding: '100px 6%' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
           {label('Who It Is For')}
@@ -928,7 +928,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 13 — LIFESTYLE IMAGE ── */
+      {/* ── SECTION 13 — LIFESTYLE IMAGE ── */}
       <section style={{ background: '#EFE7DC', padding: '100px 6%' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div className="luxe-lifestyle">
@@ -941,7 +941,6 @@ export default function LuxePage() {
               />
             </div>
             {/* Copy */}
-            <div style={{ paddingLeft: '0' }}>
             <div style={{ paddingLeft: '0' }}>
               {label('The Woman Who Uses This')}
               <h2 style={{ fontFamily: "'Bodoni Moda', Georgia, serif", fontSize: '32px', color: '#0D0D0D', marginBottom: '24px', lineHeight: 1.3 }}>
@@ -982,7 +981,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 15 — PAYMENT ── */
+      {/* ── SECTION 15 — PAYMENT ── */}
       <section id="payment" style={{ background: '#0D0D0D', padding: '100px 6%' }}>
         <div style={{ maxWidth: '560px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
@@ -1037,7 +1036,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 16 — FAQ ── */
+      {/* ── SECTION 16 — FAQ ── */}
       <section style={{ background: '#F7F2EA', padding: '100px 6%' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#0D0D0D', marginBottom: '48px' }}>
@@ -1047,7 +1046,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 17 — FINAL CTA ── */
+      {/* ── SECTION 17 — FINAL CTA ── */}
       <section style={{ background: '#0D0D0D', padding: '120px 6%' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto', textAlign: 'center' }}>
           <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#F7F2EA', marginBottom: '16px', lineHeight: 1.2 }}>
