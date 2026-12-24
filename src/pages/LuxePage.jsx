@@ -551,7 +551,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 3 — 110+ LIBRARY ── */}
+      {/* ── SECTION 3 — EDITORIAL LIBRARY ── */}
       <section id="vault-section" style={{ background: '#0D0D0D', padding: '100px 6%' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
           {label('The Creative Library')}
