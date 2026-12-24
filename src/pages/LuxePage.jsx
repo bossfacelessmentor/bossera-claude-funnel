@@ -1003,7 +1003,6 @@ export default function LuxePage() {
             </div>
             {/* Copy */}
             <div style={{ paddingLeft: '0' }}>
-            <div style={{ paddingLeft: '0' }}>
               {label('The Woman Who Uses This')}
               <h2 style={{ fontFamily: "'Bodoni Moda', Georgia, serif", fontSize: '32px', color: '#0D0D0D', marginBottom: '24px', lineHeight: 1.3 }}>
                 She Already Knows What She Wants.
