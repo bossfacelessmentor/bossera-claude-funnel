@@ -254,7 +254,7 @@ const faqs = [
   },
   {
     q: 'Is there a guarantee?',
-    a: 'Please review the purchase terms presented at checkout and the applicable consumer rights for your location. If you need help with an order, contact the support address provided with your purchase.'
+    a: 'Please review the purchase terms presented at checkout and the applicable consumer rights for your location. If you need help with an order, contact the support address provided with your purchase.',
   },
   {
     q: 'Who is this for?',
@@ -1085,9 +1085,6 @@ export default function LuxePage() {
                 $97
               </span>
               <div style={{ textAlign: 'left' }}>
-                <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(216,197,165,0.35)', textDecoration: 'line-through' }}>
-                  
-                </p>
                 <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '9px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#8A8177', marginTop: '4px' }}>
                   One-time payment
                 </p>
