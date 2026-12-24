@@ -397,8 +397,7 @@ export default function LuxePage() {
         @media (max-width: 900px) {
           .luxe-four-col { grid-template-columns: 1fr 1fr; }
           .luxe-two-col-studio { grid-template-columns: 1fr; gap: 40px; }
-          .luxe-five-col { grid-template-columns: 1fr 1fr; }
-          .luxe-lifestyle { grid-template-columns: 1fr; }
+          .luxe-five-col { grid-template-columns: 1fr 1fr; }          .luxe-lifestyle { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
           .luxe-hero { grid-template-columns: 1fr; min-height: auto; }
@@ -797,8 +796,7 @@ export default function LuxePage() {
       </section>
 
       {/* ── SECTION 8 — DIRECTOR BOT ── */}
-      <section style={{ background: '#F7F2EA', padding: '100px 6%' }}>
-        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
+      <section style={{ background: '#F7F2EA', padding: '100px 6%' }}>        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
           {label('Pillar III')}
           <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#0D0D0D', marginBottom: '24px' }}>
             Your Brand Deserves a Strategic Director.
@@ -1109,7 +1107,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 16 — FAQ ── */
+      {/* ── SECTION 16 — FAQ ── */}
       <section style={{ background: '#F7F2EA', padding: '100px 6%' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#0D0D0D', marginBottom: '48px' }}>
