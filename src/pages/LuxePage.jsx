@@ -989,7 +989,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 13 — LIFESTYLE IMAGE ── */
+      {/* ── SECTION 13 — LIFESTYLE IMAGE ── */}
       <section style={{ background: '#EFE7DC', padding: '100px 6%' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div className="luxe-lifestyle">
