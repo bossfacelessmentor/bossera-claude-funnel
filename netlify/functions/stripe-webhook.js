@@ -8,6 +8,15 @@ const PRODUCT_LUXE = 'The Luxe Editorial Vault - Founding Access';
 const LUXE_PROVISION_URL =
   'https://luxe-editorial-vault.lovable.app/api/public/provision-luxe-access';
 
+export function isFullRefund(charge) {
+  return charge?.refunded === true;
+}
+
+export function resolveLuxeBuyerEmail(paymentIntent, charge = {}) {
+  const email = paymentIntent?.receipt_email || paymentIntent?.metadata?.email || charge.billing_details?.email;
+  return typeof email === 'string' && email.trim() ? email.trim().toLowerCase() : null;
+}
+
 function createLuxeSignature(timestamp, rawBody, secret) {
   const digest = crypto
     .createHmac('sha256', secret)
@@ -53,6 +62,16 @@ export const handler = async (event) => {
   // up the original purchase by provider_payment_id.
   if (stripeEvent.type === 'charge.refunded') {
     const charge = stripeEvent.data.object;
+
+    // Stripe emits charge.refunded for partial refunds too. LUXE access is
+    // revoked only after the charge is fully refunded.
+    if (!isFullRefund(charge)) {
+      return {
+        statusCode: 200,
+        body: JSON.stringify({ received: true, skipped: 'partial refund' }),
+      };
+    }
+
     const paymentIntentId =
       typeof charge.payment_intent === 'string'
         ? charge.payment_intent
@@ -76,22 +95,10 @@ export const handler = async (event) => {
         };
       }
 
-      const email =
-        paymentIntent.receipt_email ||
-        paymentIntent.metadata?.email ||
-        charge.billing_details?.email;
-
-      if (!email) {
-        console.error(
-          '[stripe-webhook] LUXE refund has no buyer email:',
-          paymentIntentId
-        );
-
-        return {
-          statusCode: 500,
-          body: JSON.stringify({ error: 'LUXE refund has no email' }),
-        };
-      }
+      // Refunds may arrive before the purchase event has been provisioned.
+      // The receiver accepts a missing email for refunds and returns 422 when
+      // it needs Stripe to retry until the original purchase is recorded.
+      const email = resolveLuxeBuyerEmail(paymentIntent, charge);
 
       const provisionSecret = process.env.LUXE_PROVISION_SECRET;
       if (!provisionSecret) {
@@ -108,7 +115,7 @@ export const handler = async (event) => {
         provider_event_id: stripeEvent.id,
         provider_payment_id: paymentIntentId,
         product_code: 'LUXE',
-        buyer_email: email.toLowerCase().trim(),
+        buyer_email: email,
         amount_cents: paymentIntent.amount_received ?? paymentIntent.amount,
         currency: paymentIntent.currency,
         purchased_at: new Date(stripeEvent.created * 1000).toISOString(),
@@ -176,8 +183,19 @@ export const handler = async (event) => {
   }
 
   const paymentIntent = stripeEvent.data.object;
-  const email =
-    paymentIntent.receipt_email || paymentIntent.metadata?.email;
+  const product = paymentIntent.metadata?.product || '';
+  const email = resolveLuxeBuyerEmail(paymentIntent);
+
+  if (!email && product === PRODUCT_LUXE) {
+    console.error(
+      '[stripe-webhook] LUXE purchase has no buyer email:',
+      paymentIntent.id
+    );
+    return {
+      statusCode: 500,
+      body: JSON.stringify({ error: 'LUXE purchase has no email' }),
+    };
+  }
 
   if (!email) {
     console.log(
@@ -195,8 +213,6 @@ export const handler = async (event) => {
   }
 
   // Identify which product was purchased.
-  const product = paymentIntent.metadata?.product || '';
-
   let groupId;
 
   if (product === PRODUCT_LUXE) {
