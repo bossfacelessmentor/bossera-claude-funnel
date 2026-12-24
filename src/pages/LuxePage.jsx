@@ -1069,7 +1069,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 15 — PAYMENT ── */
+      {/* ── SECTION 15 — PAYMENT ── */}
       <section id="payment" style={{ background: '#0D0D0D', padding: '100px 6%' }}>
         <div style={{ maxWidth: '560px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
@@ -1117,7 +1117,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 17 — FINAL CTA ── */
+      {/* ── SECTION 17 — FINAL CTA ── */}
       <section style={{ background: '#0D0D0D', padding: '120px 6%' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto', textAlign: 'center' }}>
           <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#F7F2EA', marginBottom: '16px', lineHeight: 1.2 }}>
