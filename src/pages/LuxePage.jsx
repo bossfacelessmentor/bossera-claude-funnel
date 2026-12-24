@@ -1107,7 +1107,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 16 — FAQ ── */}}
+      {/* ── SECTION 16 — FAQ ── */}}}
       <section style={{ background: '#F7F2EA', padding: '100px 6%' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#0D0D0D', marginBottom: '48px' }}>
