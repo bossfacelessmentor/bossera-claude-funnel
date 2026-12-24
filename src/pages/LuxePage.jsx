@@ -304,7 +304,7 @@ function FAQ() {
 // ── Vault Bullets ────────────────────────────────────────────────────────────
 
 const vaultItems = [
-  '110+ curated editorial scenes and creative prompts across the current library collections',
+  'Curated editorial scenes and creative prompts across the current library collections',
   'Creative Director Studio™ (Prompt Builder, Campaign Builder, Editorial Calendar)',
   'Director Bot™ — strategic AI brand companion',
   'Brand Profile — save your house codes and voice',
@@ -564,11 +564,11 @@ export default function LuxePage() {
           <div className="luxe-two-col">
             <div style={{ border: '1px solid #2A211C', padding: '40px', background: '#171615' }}>
               <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B89A61', marginBottom: '20px' }}>
-                51 Scenes
+                Editorial Scenes
               </p>
               {[
-                '41 Editorial Scenes™ across Volumes I–IV',
-                '10 Founder Symbols™ storytelling scenes',
+                'Editorial Scenes™ across Volumes I–IV',
+                'Founder Symbols™ storytelling scenes',
               ].map((item) => (
                 <p key={item} style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '16px', color: '#EFE7DC', lineHeight: 2 }}>
                   · {item}
@@ -577,13 +577,13 @@ export default function LuxePage() {
             </div>
             <div style={{ border: '1px solid #2A211C', padding: '40px', background: '#171615' }}>
               <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B89A61', marginBottom: '20px' }}>
-                59 Creative Prompts
+                Creative Prompts
               </p>
               {[
-                '24 Premium Quote Aesthetics™',
-                '10 Viral Quote Images™',
-                '15 Premium Aesthetic Scenes™',
-                '10 Luxury Object Quotes™',
+                'Premium Quote Aesthetics™',
+                'Viral Quote Images™',
+                'Premium Aesthetic Scenes™',
+                'Luxury Object Quotes™',
               ].map((item) => (
                 <p key={item} style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '16px', color: '#EFE7DC', lineHeight: 2 }}>
                   · {item}
@@ -603,10 +603,10 @@ export default function LuxePage() {
           </h2>
           <div className="luxe-four-col">
             {[
-              { vol: 'Volume I', title: 'Morning Rituals', count: '12 scenes', badge: null },
-              { vol: 'Volume II', title: 'The Travelled Life', count: '4 scenes', badge: null },
-              { vol: 'Volume III', title: 'The House Codes', count: '10 scenes', badge: null },
-              { vol: 'Volume IV', title: 'CEO Life™', count: '15 scenes', badge: 'FULLY AUTHORED — IN STUDIO' },
+              { vol: 'Volume I', title: 'Morning Rituals', count: 'Editorial collection', badge: null },
+              { vol: 'Volume II', title: 'The Travelled Life', count: 'Editorial collection', badge: null },
+              { vol: 'Volume III', title: 'The House Codes', count: 'Editorial collection', badge: null },
+              { vol: 'Volume IV', title: 'CEO Life™', count: 'Editorial collection', badge: 'FULLY AUTHORED — IN STUDIO' },
             ].map((v) => (
               <div key={v.vol} style={{ background: '#EFE7DC', border: '1px solid #D8C5A5', padding: '40px', borderRadius: '2px' }}>
                 <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A8177', marginBottom: '12px' }}>
@@ -653,11 +653,11 @@ export default function LuxePage() {
           </h2>
           <div className="luxe-five-col">
             {[
-              { name: 'Editorial Scenes™', count: '41 scenes' },
-              { name: 'Founder Symbols™', count: '10 scenes' },
-              { name: 'Premium Quote Aesthetics™', count: '24 prompts' },
-              { name: 'Viral Quote Images™', count: '10 prompts' },
-              { name: 'Premium Aesthetic Scenes™', count: '15 prompts' },
+              { name: 'Editorial Scenes™', count: 'Curated collection' }, 
+              { name: 'Founder Symbols™', count: 'Curated collection' }, 
+              { name: 'Premium Quote Aesthetics™', count: 'Creative prompt collection' }, 
+              { name: 'Viral Quote Images™', count: 'Creative prompt collection' }, 
+              { name: 'Premium Aesthetic Scenes™', count: 'Creative prompt collection' }, 
             ].map((c) => (
               <div key={c.name} style={{ background: '#171615', border: '1px solid #2A211C', padding: '32px 24px' }}>
                 <p style={{ fontFamily: "'Bodoni Moda', Georgia, serif", fontStyle: 'italic', fontSize: '17px', color: '#EFE7DC', marginBottom: '8px', lineHeight: 1.4 }}>
@@ -1023,9 +1023,9 @@ export default function LuxePage() {
       <section style={{ background: '#0D0D0D', padding: '100px 6%' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '48px', alignItems: 'center' }}>
           <div style={{ border: '1px solid rgba(216,197,165,0.35)', padding: '42px 32px', textAlign: 'center', background: '#171615' }}>
-            <p style={{ color: '#D8C5A5', fontFamily: "'Bodoni Moda', Georgia, serif", fontSize: '13px', letterSpacing: '0.2em', marginBottom: '16px' }}>AS FEATURED IN</p>
-            <p style={{ color: '#D8C5A5', fontFamily: "'Bodoni Moda', Georgia, serif", fontSize: '48px', lineHeight: 1 }}>HC</p>
-            <p style={{ color: '#A99D90', fontFamily: "'Jost', sans-serif", fontSize: '10px', letterSpacing: '0.2em', marginTop: '14px' }}>HAUTE CODE MAGAZINE · MMXXVI</p>
+            <p style={{ color: '#A99D90', fontFamily: "'Jost', sans-serif", fontSize: '10px', letterSpacing: '0.22em', marginBottom: '22px' }}>PRESS &amp; FEATURES</p>
+            <p style={{ color: '#D8C5A5', fontFamily: "'Bodoni Moda', Georgia, serif", fontSize: '30px', lineHeight: 1.25 }}>Haute Code</p>
+            <p style={{ color: '#A99D90', fontFamily: "'Jost', sans-serif", fontSize: '11px', letterSpacing: '0.18em', marginTop: '12px' }}>MAGAZINE · FASHION</p>
           </div>
           <div>
             {label('Editorial Feature · Haute Code Magazine · Fashion')}
