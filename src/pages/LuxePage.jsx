@@ -246,7 +246,7 @@ const faqs = [
   },
   {
     q: 'What is Founding Access?',
-    a: 'A one-time $97 payment that gives you permanent access at the founding price — including all future volumes and features as they release.',
+    a: 'Founding Access is currently offered as a one-time $97 USD payment for the resources and member features described on this page as available today. Future additions are not promised unless explicitly stated.',
   },
   {
     q: 'What is the Director Bot™?',
@@ -254,7 +254,7 @@ const faqs = [
   },
   {
     q: 'Is there a guarantee?',
-    a: 'Yes. Founding Access includes a voluntary 7-day money-back guarantee. If the Vault is not right for you, contact us within 7 days of purchase and we will take care of your refund. This guarantee is in addition to any mandatory consumer rights that may apply to your purchase.',
+    a: 'Please review the purchase terms presented at checkout and the applicable consumer rights for your location. If you need help with an order, contact the support address provided with your purchase.'
   },
   {
     q: 'Who is this for?',
@@ -304,13 +304,13 @@ function FAQ() {
 // ── Vault Bullets ────────────────────────────────────────────────────────────
 
 const vaultItems = [
-  '110+ luxury editorial AI prompts and scenes across all volumes',
+  '110+ curated editorial scenes and creative prompts across the current library collections',
   'Creative Director Studio™ (Prompt Builder, Campaign Builder, Editorial Calendar)',
   'Director Bot™ — strategic AI brand companion',
   'Brand Profile — save your house codes and voice',
   'Favorites and personal shelf',
-  'All future volume releases included',
-  'Founding member price — locked forever',
+  'Access to the current founding collection',
+  'Founding Access — $97 USD one-time payment',
 ];
 
 function VaultBullets() {
@@ -481,7 +481,7 @@ export default function LuxePage() {
               fontSize: 'clamp(17px, 2vw, 20px)',
               color: '#8A8177', lineHeight: 1.8, maxWidth: '560px', marginTop: '32px',
             }}>
-              110+ curated editorial scenes & creative prompts, plus the tools and strategic direction to build your brand world with intention.
+              A curated library of editorial scenes and creative prompts, creative direction tools, brand strategy resources and structured learning — designed to help you build your brand world with intention.
             </p>
             {/* Mobile image */}
             <img
@@ -556,7 +556,7 @@ export default function LuxePage() {
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
           {label('The Creative Library')}
           <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#F7F2EA', marginBottom: '24px' }}>
-            110+ Curated Editorial Scenes & Creative Prompts.
+            A Curated Editorial Library for Your Brand World.
           </h2>
           <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '18px', color: '#8A8177', lineHeight: 1.8, maxWidth: '640px', marginBottom: '60px' }}>
             An evolving library of cinematic scenes, visual concepts, quote aesthetics and founder storytelling — designed to help you build a distinctive visual world.
@@ -687,6 +687,37 @@ export default function LuxePage() {
         </div>
       </section>
 
+      {/* ── FASHION & VISUAL CREATION COLLECTIONS ── */}
+      <section style={{ background: '#171615', padding: '100px 6%' }}>
+        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
+          {label('The Fashion & Visual Creation Ateliers')}
+          <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#F7F2EA', marginBottom: '24px' }}>
+            From Editorial Concepts to Cinematic Campaigns.
+          </h2>
+          <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '18px', color: '#8A8177', lineHeight: 1.8, maxWidth: '680px', marginBottom: '44px' }}>
+            Dedicated creative collections help you shape fashion editorials, visual stories and campaign direction with a consistent point of view.
+          </p>
+          <div className="luxe-three-col" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '16px' }}>
+            {[
+              { title: 'Fashion Editorials', copy: 'Curated fashion concepts, editorial sequences, styling and scene direction.' },
+              { title: 'Fashion Video Productions', copy: 'Standalone video concepts and multi-shot productions with cinematic movement and campaign direction.' },
+              { title: 'Luxury Magazine Cover Prompts', copy: 'Magazine-inspired compositions, cover concepts and fashion publication aesthetics.' },
+            ].map((item) => (
+              <div key={item.title} style={{ border: '1px solid #3A3027', background: '#0D0D0D', padding: '30px 26px' }}>
+                <h3 style={{ color: '#EFE7DC', fontSize: '20px', marginBottom: '14px' }}>{item.title}</h3>
+                <p style={{ color: '#A99D90', fontSize: '15px', lineHeight: 1.8, fontWeight: 300 }}>{item.copy}</p>
+              </div>
+            ))}
+          </div>
+          <div style={{ borderTop: '1px solid #3A3027', marginTop: '40px', paddingTop: '32px' }}>
+            <h3 style={{ color: '#EFE7DC', fontSize: '22px', marginBottom: '12px' }}>Visual Creation Library™</h3>
+            <p style={{ color: '#A99D90', fontSize: '16px', lineHeight: 1.8, maxWidth: '720px', fontWeight: 300 }}>
+              Practical visual creation guidance, photography prompt resources and the ChatGPT AI Visual Creation Prompt Guide. Image and video generation may require separate third-party tools or subscriptions.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ── SECTION 6 — FOUR PILLARS ── */}
       <section style={{ background: '#F7F2EA', padding: '100px 6%' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
@@ -699,7 +730,7 @@ export default function LuxePage() {
               { pillar: 'Pillar I', name: 'Editorial Vault™', desc: 'Create the visual world.', badge: null },
               { pillar: 'Pillar II', name: 'Creative Director Studio™', desc: 'Direct the work.', badge: null },
               { pillar: 'Pillar III', name: 'Director Bot™', desc: 'Think strategically.', badge: null },
-              { pillar: 'Pillar IV', name: 'Member Academy™', desc: 'Master the system.', badge: 'COMING SOON' },
+              { pillar: 'Pillar IV', name: 'Member Academy™', desc: 'Learn to define, direct, create, systemise and campaign.', badge: '4 MODULES · 25 LESSONS' },
             ].map((p) => (
               <div key={p.pillar} style={{ background: '#EFE7DC', border: '1px solid #D8C5A5', padding: '40px' }}>
                 <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A8177', marginBottom: '12px' }}>
@@ -855,6 +886,36 @@ export default function LuxePage() {
         </div>
       </section>
 
+      {/* ── MEMBER ACADEMY ── */}
+      <section style={{ background: '#F7F2EA', padding: '100px 6%' }}>
+        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
+          {label('Pillar IV · Member Academy™')}
+          <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#0D0D0D', marginBottom: '20px' }}>
+            A Learning Journey Built Around the Work.
+          </h2>
+          <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '17px', color: '#5D5147', lineHeight: 1.8, maxWidth: '700px', marginBottom: '36px' }}>
+            Four connected modules guide members through the process of defining a brand, directing its visual world, creating editorial content and systemising the workflow.
+          </p>
+          <div className="luxe-four-col">
+            {[
+              { n: '01', title: 'The House of Your Brand', lessons: '7 lessons' },
+              { n: '02', title: 'The Visual House Codes', lessons: '6 lessons' },
+              { n: '03', title: 'The Editorial Content Atelier', lessons: '6 lessons' },
+              { n: '04', title: 'The Editorial Workflow Atelier', lessons: '6 lessons' },
+            ].map((m) => (
+              <div key={m.n} style={{ background: '#EFE7DC', border: '1px solid #D8C5A5', padding: '28px 22px' }}>
+                <p style={{ color: '#9B8055', fontSize: '11px', letterSpacing: '0.18em', marginBottom: '14px' }}>MODULE {m.n}</p>
+                <h3 style={{ color: '#201A16', fontSize: '19px', lineHeight: 1.4, minHeight: '54px', marginBottom: '12px' }}>{m.title}</h3>
+                <p style={{ color: '#81756A', fontSize: '13px' }}>{m.lessons}</p>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, color: '#81756A', fontSize: '13px', marginTop: '22px' }}>
+            4 modules · 25 lessons
+          </p>
+        </div>
+      </section>
+
       {/* ── SECTION 10 — BUILD WITH INTENTION ── */}
       <section style={{ background: '#F7F2EA', padding: '120px 6%' }}>
         <div style={{ maxWidth: '680px', margin: '0 auto', textAlign: 'center' }}>
@@ -951,9 +1012,38 @@ export default function LuxePage() {
                 {`She has an audience, an offer, a presence.\n\nWhat she is building now is distinction.\n\nA brand world that feels unmistakably hers — considered, elevated and impossible to imitate.`}
               </p>
               <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontStyle: 'italic', fontSize: '16px', color: '#8A8177', marginTop: '24px' }}>
-                50+ scenes. Her story. Her brand.
+                A considered visual world. Her story. Her brand.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── PRESS & FEATURES — HAUTE CODE MAGAZINE ── */}
+      <section style={{ background: '#0D0D0D', padding: '100px 6%' }}>
+        <div style={{ maxWidth: '960px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '48px', alignItems: 'center' }}>
+          <div style={{ border: '1px solid rgba(216,197,165,0.35)', padding: '42px 32px', textAlign: 'center', background: '#171615' }}>
+            <p style={{ color: '#D8C5A5', fontFamily: "'Bodoni Moda', Georgia, serif", fontSize: '13px', letterSpacing: '0.2em', marginBottom: '16px' }}>AS FEATURED IN</p>
+            <p style={{ color: '#D8C5A5', fontFamily: "'Bodoni Moda', Georgia, serif", fontSize: '48px', lineHeight: 1 }}>HC</p>
+            <p style={{ color: '#A99D90', fontFamily: "'Jost', sans-serif", fontSize: '10px', letterSpacing: '0.2em', marginTop: '14px' }}>HAUTE CODE MAGAZINE · MMXXVI</p>
+          </div>
+          <div>
+            {label('Editorial Feature · Haute Code Magazine · Fashion')}
+            <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#F7F2EA', marginBottom: '20px' }}>
+              A Creative World Beyond the Studio.
+            </h2>
+            <p style={{ color: '#C4B8AA', fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '16px', lineHeight: 1.85, marginBottom: '16px' }}>
+              The Luxe Editorial Vault™ is a space for developing creative concepts, editorial direction, and distinctive visual stories.
+            </p>
+            <p style={{ color: '#C4B8AA', fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '16px', lineHeight: 1.85, marginBottom: '16px' }}>
+              One example is the editorial work created for Lumé Elysée, the fictional AI muse and creative character behind the Lumé Parisian Winter Society™. The winter editorial was featured in Haute Code Magazine's Fashion section in <em>“Lumé Elysée: One Woman, One World, One Winter.”</em>
+            </p>
+            <p style={{ color: '#A99D90', fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '14px', lineHeight: 1.8, marginBottom: '26px' }}>
+              This is an example of how editorial concepts and visual creative direction developed using resources from the Vault can come together in a cohesive fashion story. It is not a promise of press coverage or similar outcomes for members.
+            </p>
+            <a href="https://hautecode.worldsbyserein.com/lume-elysee-one-woman-one-world-one-winter-2/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', color: '#D8C5A5', borderBottom: '1px solid #B89A61', paddingBottom: '8px', textDecoration: 'none', fontFamily: "'Jost', sans-serif", fontSize: '12px', letterSpacing: '0.16em' }}>
+              READ THE HAUTE CODE FEATURE →
+            </a>
           </div>
         </div>
       </section>
@@ -988,7 +1078,7 @@ export default function LuxePage() {
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             {label('Founding Access', { textAlign: 'center' })}
             <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)', color: '#F7F2EA', marginBottom: '1rem', lineHeight: 1.25 }}>
-              Founding Access. One Time. Yours Forever.
+              Founding Access. One-Time Payment.
             </h2>
             <div style={{ margin: '1.5rem 0', display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: '1rem' }}>
               <span style={{ fontFamily: "'Bodoni Moda', Georgia, serif", fontSize: 'clamp(3.5rem,9vw,5.5rem)', color: '#D8C5A5', lineHeight: 1 }}>
@@ -996,10 +1086,10 @@ export default function LuxePage() {
               </span>
               <div style={{ textAlign: 'left' }}>
                 <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(216,197,165,0.35)', textDecoration: 'line-through' }}>
-                  Future price: $27/month
+                  
                 </p>
                 <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '9px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#8A8177', marginTop: '4px' }}>
-                  One time · Forever
+                  One-time payment
                 </p>
               </div>
             </div>
@@ -1008,20 +1098,6 @@ export default function LuxePage() {
             </div>
           </div>
           <InlinePaymentForm />
-          <div style={{
-            marginTop: '32px', padding: '28px 24px',
-            border: '1px solid rgba(184,154,97,0.35)', textAlign: 'center',
-          }}>
-            <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B89A61', marginBottom: '12px' }}>
-              7-Day Money-Back Guarantee
-            </p>
-            <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '15px', color: '#EFE7DC', lineHeight: 1.7, maxWidth: '480px', margin: '0 auto' }}>
-              Explore the Vault. Experience the system. If it isn't right for you, let us know within 7 days and we'll take care of your refund.
-            </p>
-            <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', color: '#8A8177', lineHeight: 1.6, maxWidth: '520px', margin: '12px auto 0' }}>
-              This guarantee is in addition to any mandatory consumer rights that may apply to your purchase.
-            </p>
-          </div>
           <p style={{
             fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '12px',
             color: '#8A8177', lineHeight: 1.7, marginTop: '1.5rem', textAlign: 'center',
