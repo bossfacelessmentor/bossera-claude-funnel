@@ -932,7 +932,7 @@ export default function LuxePage() {
         </div>
       </section>
 
-      {/* ── SECTION 11 — WHO IT IS FOR ── */
+      {/* ── SECTION 11 — WHO IT IS FOR ── */}
       <section style={{ background: '#171615', padding: '100px 6%' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
           {label('Who It Is For')}
