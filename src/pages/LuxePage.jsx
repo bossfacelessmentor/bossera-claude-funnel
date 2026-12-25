@@ -78,11 +78,6 @@ function PaymentStep({ stripe, clientSecret, email }) {
       setLoading(false);
     } else if (paymentIntent && paymentIntent.status === 'succeeded') {
       firePixelPurchase();
-      fetch('/.netlify/functions/post-purchase', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, payment_intent_id: paymentIntent.id, source: 'luxe' }),
-      }).catch(() => {});
       window.location.href = '/access-confirmed-luxe?session_id=' + paymentIntent.id;
     } else {
       setError('Something went wrong. Please try again.');
