@@ -53,19 +53,17 @@ export default function AccessConfirmedLuxe() {
           This may take a short moment while your membership is provisioned.
         </p>
 
-        <a
-          href="https://luxe-editorial-vault.lovable.app"
-          target="_blank"
-          rel="noopener noreferrer"
+        <div
+          role="status"
           style={{
             display: 'inline-block', background: '#1E1530', color: '#C9A84C',
             fontFamily: "'Jost', sans-serif", fontWeight: 500, fontSize: '10px',
-            letterSpacing: '0.22em', textTransform: 'uppercase', padding: '18px 48px',
-            textDecoration: 'none',
+            letterSpacing: '0.18em', textTransform: 'uppercase', padding: '18px 32px',
+            lineHeight: 1.8,
           }}
         >
-          Enter the Vault →
-        </a>
+          Please wait while access is prepared
+        </div>
 
         <div style={{ width: '100%', height: '0.5px', background: 'rgba(139,115,85,0.25)', margin: '3.5rem 0' }} />
 
@@ -74,7 +72,7 @@ export default function AccessConfirmedLuxe() {
           Once Your Access Is Ready
         </p>
         <p style={{ fontWeight: 300, fontSize: '0.95rem', lineHeight: 1.8, color: '#555' }}>
-          Begin by setting up your Brand Profile — save your brand name, voice and visual direction so every brief arrives in your voice.
+          Return to the Vault once your membership access has finished provisioning. Begin by setting up your Brand Profile — save your brand name, voice and visual direction so every brief arrives in your voice.
         </p>
 
         <div style={{ width: '100%', height: '0.5px', background: 'rgba(139,115,85,0.25)', margin: '3.5rem 0' }} />
