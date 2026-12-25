@@ -76,6 +76,24 @@ export const handler = async (event) => {
         };
       }
 
+      // Only a full refund should revoke LUXE access. Stripe can emit
+      // charge.refunded for partial refunds too, so leave membership intact
+      // until the total refunded amount reaches the original charge amount.
+      if (charge.amount_refunded < charge.amount) {
+        console.log(
+          '[stripe-webhook] Skipping partial LUXE refund:',
+          paymentIntentId,
+          charge.amount_refunded,
+          '/',
+          charge.amount
+        );
+
+        return {
+          statusCode: 200,
+          body: JSON.stringify({ received: true, skipped: 'partial refund' }),
+        };
+      }
+
       const email =
         paymentIntent.receipt_email ||
         paymentIntent.metadata?.email ||
