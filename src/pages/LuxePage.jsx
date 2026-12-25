@@ -791,63 +791,39 @@ export default function LuxePage() {
       </section>
 
       {/* ── SECTION 8 — DIRECTOR BOT ── */}
-      <section style={{ background: '#F7F2EA', padding: '100px 6%' }}>        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-          {label('Pillar III')}
+      <section style={{ background: '#F7F2EA', padding: '100px 6%' }}>
+        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
+          {label('Pillar III · Included with Founding Access')}
           <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#0D0D0D', marginBottom: '24px' }}>
             Your Brand Deserves a Strategic Director.
           </h2>
-          <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '18px', color: '#2A211C', lineHeight: 1.8, maxWidth: '600px', marginBottom: '48px', WebkitTextFillColor: '#2A211C' }}>
-            ♛ The Luxe Branding System™ Director Bot™ helps members develop positioning, brand strategy, messaging, visual direction, campaigns and content systems.
+          <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '18px', color: '#2A211C', lineHeight: 1.8, maxWidth: '700px', marginBottom: '32px', WebkitTextFillColor: '#2A211C' }}>
+            ♛ The Luxe Branding System™ Director Bot™ is included in your $97 Vault founding access — there is no separate $27 purchase required. Use it as your strategic AI companion for positioning, brand strategy, messaging, visual direction, campaigns and content systems.
           </p>
-          <div className="luxe-two-col" style={{ marginBottom: '32px' }}>
-            <div style={{ background: '#EFE7DC', border: '1px solid #D8C5A5', padding: '40px', borderRadius: '2px' }}>
-              <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B89A61', marginBottom: '12px' }}>
-                Premium Editorial Image Direction
-              </p>
-              <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '16px', color: '#8A8177' }}>
-                10 resources
-              </p>
-            </div>
-            <div style={{ background: '#EFE7DC', border: '1px solid #D8C5A5', padding: '40px', borderRadius: '2px' }}>
-              <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B89A61', marginBottom: '12px' }}>
-                Luxury Brand Strategy™
-              </p>
-              <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '16px', color: '#8A8177', marginBottom: '16px' }}>
-                10 modules
-              </p>
+          <div style={{ background: '#EFE7DC', border: '1px solid #D8C5A5', padding: '32px 36px', borderRadius: '2px' }}>
+            <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B89A61', marginBottom: '12px' }}>
+              Included Director Bot capabilities
+            </p>
+            <div className="luxe-two-col" style={{ gap: '8px 32px' }}>
               {[
-                'Positioning Architecture', 'Offer Architecture', 'Signature Method Creation',
-                'Category Design', 'Luxury Brand Perception', 'Brand Narrative',
-                'Messaging Frameworks', 'Content Ecosystem Design', 'Authority Building',
+                'Premium Editorial Image Direction',
+                'Positioning Architecture',
+                'Offer Architecture',
+                'Signature Method Creation',
+                'Category Design',
+                'Luxury Brand Perception',
+                'Brand Narrative',
+                'Messaging Frameworks',
+                'Content Ecosystem Design',
+                'Authority Building',
                 'Premium Pricing Psychology',
-              ].map((m) => (
-                <p key={m} style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '15px', color: '#2A211C', lineHeight: 2 }}>
-                  · {m}
+              ].map((item) => (
+                <p key={item} style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '15px', color: '#2A211C', lineHeight: 1.8 }}>
+                  · {item}
                 </p>
               ))}
             </div>
           </div>
-          <a
-            href="https://shop.beacons.ai/bossera.digital/9d39a1a8-a094-4381-b622-011dac59a0f5"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: 'inline-block',
-              border: '1px solid #B89A61',
-              color: '#B89A61',
-              background: 'transparent',
-              padding: '14px 36px',
-              fontFamily: "'Jost', sans-serif",
-              fontWeight: 300,
-              fontSize: '12px',
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-              marginTop: '24px',
-            }}
-          >
-            GET THE AIMUSE ALCHEMY →
-          </a>
         </div>
       </section>
 
