@@ -44,37 +44,35 @@ export default function AccessConfirmedLuxe() {
         <div style={{ fontSize: '2.5rem', color: '#C9A84C', marginBottom: '1.5rem', lineHeight: 1 }}>♛</div>
 
         <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', lineHeight: 1.15, marginBottom: '1.25rem', color: '#2D1B3D' }}>
-          You're In.<br />
-          <em style={{ color: '#8B7355' }}>Welcome to the Vault.</em>
+          Payment Received.<br />
+          <em style={{ color: '#8B7355' }}>Your Vault Access Is Being Prepared.</em>
         </h1>
 
         <p style={{ fontWeight: 300, fontSize: '1.05rem', lineHeight: 1.8, color: '#555', marginBottom: '2.5rem' }}>
-          Your founding access is confirmed.<br />
-          Everything is waiting for you inside.
+          Your payment was successful. We're now preparing your member access.<br />
+          This may take a short moment while your membership is provisioned.
         </p>
 
-        <a
-          href="https://luxe-editorial-vault.lovable.app"
-          target="_blank"
-          rel="noopener noreferrer"
+        <div
+          role="status"
           style={{
             display: 'inline-block', background: '#1E1530', color: '#C9A84C',
             fontFamily: "'Jost', sans-serif", fontWeight: 500, fontSize: '10px',
-            letterSpacing: '0.22em', textTransform: 'uppercase', padding: '18px 48px',
-            textDecoration: 'none',
+            letterSpacing: '0.18em', textTransform: 'uppercase', padding: '18px 32px',
+            lineHeight: 1.8,
           }}
         >
-          Enter the Vault →
-        </a>
+          Please wait while access is prepared
+        </div>
 
         <div style={{ width: '100%', height: '0.5px', background: 'rgba(139,115,85,0.25)', margin: '3.5rem 0' }} />
 
         {/* First step */}
         <p style={{ fontFamily: "'Jost', sans-serif", fontSize: '9px', letterSpacing: '0.25em', textTransform: 'uppercase', color: '#8B7355', marginBottom: '1.25rem' }}>
-          Your First Step Inside
+          Once Your Access Is Ready
         </p>
         <p style={{ fontWeight: 300, fontSize: '0.95rem', lineHeight: 1.8, color: '#555' }}>
-          Begin by setting up your Brand Profile — save your brand name, voice and visual direction so every brief arrives in your voice.
+          Return to the Vault once your membership access has finished provisioning. Begin by setting up your Brand Profile — save your brand name, voice and visual direction so every brief arrives in your voice.
         </p>
 
         <div style={{ width: '100%', height: '0.5px', background: 'rgba(139,115,85,0.25)', margin: '3.5rem 0' }} />
