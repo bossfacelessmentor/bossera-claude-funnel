@@ -824,6 +824,31 @@ export default function LuxePage() {
               ))}
             </div>
           </div>
+          <div style={{ marginTop: '28px', padding: '28px 30px', border: '1px solid #B89A61', textAlign: 'center' }}>
+            <p style={{ fontFamily: "'Jost', sans-serif", fontWeight: 300, fontSize: '15px', color: '#2A211C', lineHeight: 1.8, marginBottom: '18px' }}>
+              Prefer the Director Bot on its own, without the full Vault? Standalone access is available for $27.
+            </p>
+            <a
+              href="https://shop.beacons.ai/bossera.digital/e5817cd5-793a-4d7f-9154-73d4de8c1731"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-block',
+                border: '1px solid #B89A61',
+                color: '#8B7355',
+                background: 'transparent',
+                padding: '14px 30px',
+                fontFamily: "'Jost', sans-serif",
+                fontWeight: 300,
+                fontSize: '11px',
+                letterSpacing: '0.15em',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+              }}
+            >
+              GET THE DIRECTOR BOT™ — $27 →
+            </a>
+          </div>
         </div>
       </section>
 
