@@ -257,7 +257,7 @@ const faqs = [
   },
   {
     q: 'What happens after I join?',
-    a: 'You receive instant access to the Vault where you can set up your Brand Profile and begin exploring the editorial library and creative tools immediately.',
+    a: 'After your payment is confirmed, your member access is provisioned. Once access is ready, you can enter the Vault, set up your Brand Profile and begin exploring the editorial library and creative tools.',
   },
 ];
 
